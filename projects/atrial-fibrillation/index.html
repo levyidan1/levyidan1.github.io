@@ -12,9 +12,9 @@
     <meta property="og:url" content="https://idanlevy.com/projects/atrial-fibrillation/">
     <meta property="og:image" content="https://idanlevy.com/img/af-episode.webp">
     <meta property="og:type" content="article">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../../fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../css/styles.css">
     <script>
       (function () {
         try {
@@ -35,13 +35,13 @@
     <a class="skip" href="#content">Skip to content</a>
     <header class="site-header" id="top">
       <div class="header-inner">
-        <a class="wordmark" href="/">Idan Levy</a>
+        <a class="wordmark" href="../../index.html">Idan Levy</a>
         <nav class="nav" aria-label="Primary">
-          <a href="/#about">About</a>
-          <a href="/#experience">Experience</a>
-          <a href="/#work" aria-current="page">Work</a>
-          <a href="/#publications">Publications</a>
-          <a href="/#contact">Contact</a>
+          <a href="../../index.html#about">About</a>
+          <a href="../../index.html#experience">Experience</a>
+          <a href="../../index.html#work" aria-current="page">Work</a>
+          <a href="../../index.html#publications">Publications</a>
+          <a href="../../index.html#contact">Contact</a>
         </nav>
         <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
           <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -59,7 +59,7 @@
 
     <main id="content" class="wrap" tabindex="-1">
       <article class="article">
-        <p class="eyebrow"><a href="/#work">Selected work</a></p>
+        <p class="eyebrow"><a href="../../index.html#work">Selected work</a></p>
         <h1>Predicting atrial fibrillation</h1>
         <p class="dek">From 30 seconds of ECG, estimate whether an atrial fibrillation episode will start in the next half hour.</p>
         <p class="where">Idan Levy and Assaf Schuster · Technion · 2022. This is a project write-up, not a journal paper. The numbers below are the preliminary figures from that project.</p>
@@ -67,7 +67,7 @@
         <h2>Why it matters</h2>
         <p>Atrial fibrillation is an irregular, often rapid rhythm. Episodes come and go, which makes them easy to miss, and the rhythm raises the risk of stroke, heart failure, and death. A warning before an episode would give a trial, a surgical team, or a change in medication something to act on. At the time of the project, we did not know of published work that predicted upcoming episodes from the raw signal at better than 80% accuracy.</p>
         <figure>
-          <img class="frame" src="/img/af-episode.webp" width="1400" height="770" alt="Processed ECG trace with a marker where an atrial fibrillation episode begins">
+          <img class="frame" src="../../img/af-episode.webp" width="1400" height="770" alt="Processed ECG trace with a marker where an atrial fibrillation episode begins">
           <figcaption>A processed ECG around the start of an atrial fibrillation episode.</figcaption>
         </figure>
 
@@ -75,7 +75,7 @@
         <p>We used the MIT-BIH atrial fibrillation database: 25 long recordings from people with atrial fibrillation, about 10 hours each, two leads sampled at 250 Hz. Preprocessing was a Butterworth filter, downsampling from 250 Hz to 50 Hz so other datasets could be mixed in later, and scaling each recording to the range 0–1.</p>
         <p>The model saw non-overlapping 30-second segments from both leads. The label was whether atrial fibrillation began in the 30 minutes after the segment.</p>
         <figure>
-          <img class="frame" src="/img/preprocessing.webp" width="1400" height="774" alt="Diagram of the ECG preprocessing steps before the segments are labeled">
+          <img class="frame" src="../../img/preprocessing.webp" width="1400" height="774" alt="Diagram of the ECG preprocessing steps before the segments are labeled">
           <figcaption>From the raw recording to labeled 30-second segments.</figcaption>
         </figure>
 
@@ -92,11 +92,11 @@
           <div><dt>F1</dt><dd>73.2%</dd></div>
         </dl>
         <figure>
-          <img class="frame" src="/img/confusion-matrix.webp" width="1200" height="1044" alt="Confusion matrix for the atrial fibrillation predictor on the held-out segments">
+          <img class="frame" src="../../img/confusion-matrix.webp" width="1200" height="1044" alt="Confusion matrix for the atrial fibrillation predictor on the held-out segments">
           <figcaption>Confusion matrix on the held-out segments. The original figure caption reported 927 predicted episodes.</figcaption>
         </figure>
         <figure>
-          <img class="frame" src="/img/auc.webp" width="1200" height="864" alt="ROC curve for the atrial fibrillation predictor">
+          <img class="frame" src="../../img/auc.webp" width="1200" height="864" alt="ROC curve for the atrial fibrillation predictor">
           <figcaption>ROC curve. A higher area means the model separates upcoming episodes from quiet segments more cleanly.</figcaption>
         </figure>
 
@@ -111,6 +111,6 @@
         <p><a href="#top">Back to top</a></p>
       </div>
     </footer>
-    <script src="/js/theme.js"></script>
+    <script src="../../js/theme.js"></script>
   </body>
 </html>

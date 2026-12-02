@@ -181,9 +181,22 @@ def main() -> int:
             errors.append(f"css missing asset {url}")
 
     home = (ROOT / "index.html").read_text(encoding="utf-8")
-    for needle in ("Snap Inc.", "Genor", "Rafael", "Technion", "npj Digital Medicine", "2406.19997", "10.1038/s41746-025-01467-8"):
+    for needle in ("Snap Inc.", "ActionAI", "Rafael", "Technion", "npj Digital Medicine", "2406.19997", "10.1038/s41746-025-01467-8", "easylens.snapchat.com/web-lenses"):
         if needle not in home:
             errors.append(f"homepage is missing {needle}")
+
+    root_absolute = re.compile(
+        r"""(?:href|src)=["']/(?!/)"""
+        r"""|url\(\s*["']/(?!/)"""
+        r"""|location\.replace\(\s*["']/(?!/)"""
+        r"""|url=/(?!/)"""
+    )
+    for page in pages:
+        relative = page.relative_to(ROOT).as_posix()
+        for match in root_absolute.finditer(page.read_text(encoding="utf-8")):
+            errors.append(f"{relative} still has a root-absolute path: {match.group(0)}")
+    for match in root_absolute.finditer(css):
+        errors.append(f"css/styles.css still has a root-absolute path: {match.group(0)}")
 
     if errors:
         print("\n".join(errors))
