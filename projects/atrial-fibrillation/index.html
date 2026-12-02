@@ -2,115 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Predicting atrial fibrillation · Idan Levy</title>
-    <meta name="description" content="A Technion project with Assaf Schuster: a convolutional network that estimates, from 30 seconds of ECG, whether atrial fibrillation will start within 30 minutes.">
-    <link rel="canonical" href="https://idanlevy.com/projects/atrial-fibrillation/">
-    <meta name="theme-color" content="#f6f4ef">
-    <meta property="og:title" content="Predicting atrial fibrillation · Idan Levy">
-    <meta property="og:description" content="Preliminary Technion results: 87.9% accuracy predicting atrial fibrillation from 30 seconds of ECG.">
-    <meta property="og:url" content="https://idanlevy.com/projects/atrial-fibrillation/">
-    <meta property="og:image" content="https://idanlevy.com/img/af-episode.webp">
-    <meta property="og:type" content="article">
-    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="../../fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../css/styles.css">
-    <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem("theme");
-          var theme = stored === "light" || stored === "dark"
-            ? stored
-            : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-          var root = document.documentElement;
-          root.setAttribute("data-theme", theme);
-          root.style.colorScheme = theme;
-          var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute("content", theme === "dark" ? "#141614" : "#f6f4ef");
-        } catch (error) {}
-      })();
-    </script>
+    <title>Redirecting to Idan Levy</title>
+    <link rel="canonical" href="https://idanlevy.com/">
+    <meta http-equiv="refresh" content="0; url=../../index.html">
+    <script>location.replace("../../index.html");</script>
   </head>
   <body>
-    <a class="skip" href="#content">Skip to content</a>
-    <header class="site-header" id="top">
-      <div class="header-inner">
-        <a class="wordmark" href="../../index.html">Idan Levy</a>
-        <nav class="nav" aria-label="Primary">
-          <a href="../../index.html#about">About</a>
-          <a href="../../index.html#experience">Experience</a>
-          <a href="../../index.html#work" aria-current="page">Work</a>
-          <a href="../../index.html#publications">Publications</a>
-          <a href="../../index.html#contact">Contact</a>
-        </nav>
-        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-            <path fill="currentColor" d="M14.6 2.4a8.6 8.6 0 1 0 7 13.5A8.3 8.3 0 0 1 14.6 2.4z"/>
-          </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-            <circle cx="12" cy="12" r="3.4" fill="currentColor"/>
-            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-              <path d="M12 3v2.1M12 18.9V21M3 12h2.1M18.9 12H21M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/>
-            </g>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <main id="content" class="wrap" tabindex="-1">
-      <article class="article">
-        <p class="eyebrow"><a href="../../index.html#work">Selected work</a></p>
-        <h1>Predicting atrial fibrillation</h1>
-        <p class="dek">From 30 seconds of ECG, estimate whether an atrial fibrillation episode will start in the next half hour.</p>
-        <p class="where">Idan Levy and Assaf Schuster · Technion · 2022. This is a project write-up, not a journal paper. The numbers below are the preliminary figures from that project.</p>
-
-        <h2>Why it matters</h2>
-        <p>Atrial fibrillation is an irregular, often rapid rhythm. Episodes come and go, which makes them easy to miss, and the rhythm raises the risk of stroke, heart failure, and death. A warning before an episode would give a trial, a surgical team, or a change in medication something to act on. At the time of the project, we did not know of published work that predicted upcoming episodes from the raw signal at better than 80% accuracy.</p>
-        <figure>
-          <img class="frame" src="../../img/af-episode.webp" width="1400" height="770" alt="Processed ECG trace with a marker where an atrial fibrillation episode begins">
-          <figcaption>A processed ECG around the start of an atrial fibrillation episode.</figcaption>
-        </figure>
-
-        <h2>Data</h2>
-        <p>We used the MIT-BIH atrial fibrillation database: 25 long recordings from people with atrial fibrillation, about 10 hours each, two leads sampled at 250 Hz. Preprocessing was a Butterworth filter, downsampling from 250 Hz to 50 Hz so other datasets could be mixed in later, and scaling each recording to the range 0–1.</p>
-        <p>The model saw non-overlapping 30-second segments from both leads. The label was whether atrial fibrillation began in the 30 minutes after the segment.</p>
-        <figure>
-          <img class="frame" src="../../img/preprocessing.webp" width="1400" height="774" alt="Diagram of the ECG preprocessing steps before the segments are labeled">
-          <figcaption>From the raw recording to labeled 30-second segments.</figcaption>
-        </figure>
-
-        <h2>Model</h2>
-        <p>A one-dimensional convolutional network reads the 30-second segment. A convolution builds feature maps, pooling shortens them, and fully connected layers end in a softmax: the probability that atrial fibrillation starts within 30 minutes.</p>
-
-        <h2>Results</h2>
-        <p>Segments were split at random, 80% for training and 20% for testing. Recall mattered most, because a missed episode is the costly error.</p>
-        <dl class="metrics">
-          <div><dt>Accuracy</dt><dd>87.9%</dd></div>
-          <div><dt>Recall</dt><dd>74.4%</dd></div>
-          <div><dt>Precision</dt><dd>72.1%</dd></div>
-          <div><dt>Specificity</dt><dd>91.8%</dd></div>
-          <div><dt>F1</dt><dd>73.2%</dd></div>
-        </dl>
-        <figure>
-          <img class="frame" src="../../img/confusion-matrix.webp" width="1200" height="1044" alt="Confusion matrix for the atrial fibrillation predictor on the held-out segments">
-          <figcaption>Confusion matrix on the held-out segments. The original figure caption reported 927 predicted episodes.</figcaption>
-        </figure>
-        <figure>
-          <img class="frame" src="../../img/auc.webp" width="1200" height="864" alt="ROC curve for the atrial fibrillation predictor">
-          <figcaption>ROC curve. A higher area means the model separates upcoming episodes from quiet segments more cleanly.</figcaption>
-        </figure>
-
-        <h2>What was left open</h2>
-        <p>These results were preliminary. The follow-up we described at the time was more datasets, other models, a search over the length of the recording and of the prediction window, a model tuned to a single patient, and ECG from wearables such as a watch.</p>
-      </article>
-    </main>
-
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <p>Idan Levy · Tel Aviv</p>
-        <p><a href="#top">Back to top</a></p>
-      </div>
-    </footer>
-    <script src="../../js/theme.js"></script>
+    <p><a href="../../index.html">Idan Levy</a></p>
   </body>
 </html>

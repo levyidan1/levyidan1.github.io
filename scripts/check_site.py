@@ -27,7 +27,16 @@ REQUIRED = [
     "projects/ecg-classification/index.html",
     "projects/atrial-fibrillation/index.html",
 ]
-STALE = ("al-folio", "MSc. student", "lorem ipsum", "{{ site.")
+STALE = (
+    "al-folio",
+    "MSc. student",
+    "lorem ipsum",
+    "{{ site.",
+    "atrial fibrillation",
+    "line-of-sight",
+    "machine unlearning",
+    "explain themselves",
+)
 
 
 class Page(HTMLParser):
