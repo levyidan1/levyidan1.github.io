@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Interpretable ECG classification · Idan Levy</title>
+    <meta name="description" content="Technion research on deep learning for 12-lead ECG images, the Medpic smartphone app, and clinically meaningful interpretability. Published in npj Digital Medicine.">
+    <link rel="canonical" href="https://idanlevy.com/projects/ecg-classification/">
+    <meta name="theme-color" content="#f6f4ef">
+    <meta property="og:title" content="Interpretable ECG classification · Idan Levy">
+    <meta property="og:description" content="Deep learning on 12-lead ECG images, a smartphone app used by medical staff, and a 2025 npj Digital Medicine paper.">
+    <meta property="og:url" content="https://idanlevy.com/projects/ecg-classification/">
+    <meta property="og:image" content="https://idanlevy.com/img/idanlevy.jpg">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../../fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var theme = stored === "light" || stored === "dark"
+            ? stored
+            : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          var root = document.documentElement;
+          root.setAttribute("data-theme", theme);
+          root.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", theme === "dark" ? "#141614" : "#f6f4ef");
+        } catch (error) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a class="wordmark" href="../../index.html">Idan Levy</a>
+        <nav class="nav" aria-label="Primary">
+          <a href="../../index.html#about">About</a>
+          <a href="../../index.html#experience">Experience</a>
+          <a href="../../index.html#work" aria-current="page">Work</a>
+          <a href="../../index.html#publications">Publications</a>
+          <a href="../../index.html#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="M14.6 2.4a8.6 8.6 0 1 0 7 13.5A8.3 8.3 0 0 1 14.6 2.4z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.4" fill="currentColor"/>
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M12 3v2.1M12 18.9V21M3 12h2.1M18.9 12H21M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="content" class="wrap" tabindex="-1">
+      <article class="article">
+        <p class="eyebrow"><a href="../../index.html#work">Selected work</a></p>
+        <h1>Interpretable ECG classification</h1>
+        <p class="dek">Deep learning on 12-lead ECG images, a phone app for medical staff, and explanations a physician can check against the trace.</p>
+        <p class="where">Technion · MSc, supervised by Assaf Schuster · <a href="https://doi.org/10.1038/s41746-025-01467-8" target="_blank" rel="noopener noreferrer">npj Digital Medicine, 2025<span class="sr-only"> (opens in a new tab)</span></a></p>
+
+        <h2>Background</h2>
+        <p>Most cardiac conditions are diagnosed by reading a 12-lead electrocardiogram. An expert cardiologist knows the trace. The person who records it, or the clinician who first sees the patient, often does not, and it can be hours before a specialist reads the test.</p>
+        <p>At the Technion I worked on automatic reading of 12-lead ECG images, including photographs from a phone rather than a clean scan. I led a student group that put the model in a smartphone app, Medpic, meant to assist medical staff. It was not a replacement for a cardiologist. The aim was a faster first read, especially for conditions that need an immediate response.</p>
+
+        <h2>The app</h2>
+        <p>A clinician records a short video of the printed ECG. The video goes to a server, the relevant frames are selected, and a neural network reads them. A result comes back in under ten seconds. Past readings stay on the phone, with an image that marks the parts of the trace the network weighed most heavily.</p>
+        <div class="shots">
+          <figure>
+            <img src="../../img/ecg-main.jpg" width="640" height="1296" alt="Medpic home screen with buttons for results, recording a video, and personal data">
+            <figcaption>Medpic home screen.</figcaption>
+          </figure>
+          <figure>
+            <img src="../../img/ecg-results.jpg" width="640" height="1388" alt="Medpic list of past ECG readings, each with condition labels">
+            <figcaption>Past readings and the labels the model returned.</figcaption>
+          </figure>
+          <figure>
+            <img src="../../img/ecg-result.jpg" width="640" height="1300" alt="A single Medpic result showing a photographed ECG and two reported conditions">
+            <figcaption>One reading, with the conditions the model reported.</figcaption>
+          </figure>
+        </div>
+        <figure>
+          <img class="frame" src="../../img/ecg-explain.jpg" width="640" height="316" alt="Photographed 12-lead ECG with blue marks on the signal where the model focused">
+          <figcaption>Explainability overlay: marks on the signal, not the paper background.</figcaption>
+        </figure>
+
+        <h2>What it reported</h2>
+        <p>The app covered 23 cardiac conditions. On the evaluation used for the project, each of those conditions had an accuracy of 85% or higher. A new condition took on the order of a few hundred example images before the model could pick it up. Reducing that number, without giving up accuracy, was an open question in the project.</p>
+
+        <h2>Clinical use</h2>
+        <p>The app was used by physicians in hospitals under a clinical trial approved by the Helsinki committee. The trial was a way to collect new traces and to see how the model behaved on data it had not been trained on.</p>
+
+        <h2>The paper</h2>
+        <p>The interpretability method is a pixel-level reading of the classifier’s Jacobian: how much each pixel moves the decision, including evidence for the absence of a condition. It was tested on scanned ECGs and on photos taken with a mobile camera in clinic. Three electrophysiologists agreed closely with the highlights for premature ventricular contractions and atrial flutter.</p>
+        <p>Gliner, Levy, Tsutsui, Rav Acha, Schliamser, Schuster, and Yaniv, “Clinically meaningful interpretability of an AI model for ECG classification,” npj Digital Medicine 8, article 109, 2025. <a href="https://doi.org/10.1038/s41746-025-01467-8" target="_blank" rel="noopener noreferrer">DOI 10.1038/s41746-025-01467-8<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>Idan Levy · Tel Aviv</p>
+        <p><a href="#top">Back to top</a></p>
+      </div>
+    </footer>
+    <script src="../../js/theme.js"></script>
+  </body>
+</html>
