@@ -7,6 +7,11 @@
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#f6f4ef">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="favicon-16x16.png" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+    <link rel="preload" href="fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/styles.css">
     <script>
       (function () {
@@ -26,13 +31,17 @@
     <header class="site-header" id="top">
       <div class="header-inner">
         <a class="wordmark" href="index.html">Idan Levy</a>
-        <nav class="nav" aria-label="Primary">
-          <a href="index.html#about">About</a>
-          <a href="index.html#experience">Experience</a>
-          <a href="index.html#work">Work</a>
-          <a href="index.html#publications">Publications</a>
-          <a href="index.html#contact">Contact</a>
-        </nav>
+        <details class="menu">
+          <summary aria-label="Menu">Menu</summary>
+          <nav aria-label="Primary">
+            <a href="index.html#about">About</a>
+            <a href="index.html#experience">Experience</a>
+            <a href="index.html#education">Education</a>
+            <a href="index.html#work">Work</a>
+            <a href="index.html#publications">Publications</a>
+            <a href="index.html#contact">Contact</a>
+          </nav>
+        </details>
         <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
           <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
             <path fill="currentColor" d="M14.6 2.4a8.6 8.6 0 1 0 7 13.5A8.3 8.3 0 0 1 14.6 2.4z"/>
@@ -53,7 +62,10 @@
     </main>
     <footer class="site-footer">
       <div class="footer-inner">
-        <p>Idan Levy · Tel Aviv</p>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="index.html">Back home</a>
+        </nav>
+        <p class="footer-note">Idan Levy · Tel Aviv</p>
       </div>
     </footer>
     <script src="js/theme.js"></script>

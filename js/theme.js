@@ -18,6 +18,7 @@
   }
 
   function apply(theme, persist) {
+    root.classList.add("theme-switching");
     root.setAttribute("data-theme", theme);
     root.style.colorScheme = theme;
     if (meta) meta.setAttribute("content", colors[theme]);
@@ -33,6 +34,9 @@
         /* Private mode can block storage; the choice still applies this visit. */
       }
     }
+    window.requestAnimationFrame(function () {
+      root.classList.remove("theme-switching");
+    });
   }
 
   if (button) {
@@ -41,6 +45,14 @@
       apply(current === "dark" ? "light" : "dark", true);
     });
   }
+
+  document.querySelectorAll(".menu").forEach(function (menu) {
+    menu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        menu.removeAttribute("open");
+      });
+    });
+  });
 
   var media = window.matchMedia("(prefers-color-scheme: dark)");
   function followSystem() {

@@ -8,15 +8,23 @@
     <link rel="canonical" href="https://idanlevy.com/">
     <meta name="theme-color" content="#f6f4ef">
     <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Idan Levy">
     <meta property="og:title" content="Idan Levy · Machine Learning Engineer">
     <meta property="og:description" content="Machine learning engineer, Generative ML Platform, Snap Inc. Works on Easy Lens and web Lenses, AI game creation in Snapchat.">
     <meta property="og:url" content="https://idanlevy.com/">
-    <meta property="og:image" content="https://idanlevy.com/img/idanlevy.jpg">
-    <meta property="og:image:width" content="785">
-    <meta property="og:image:height" content="716">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://idanlevy.com/img/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Portrait of Idan Levy, machine learning engineer at Snap Inc. in Tel Aviv">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://idanlevy.com/img/og.jpg">
+    <meta name="twitter:image:alt" content="Portrait of Idan Levy, machine learning engineer at Snap Inc. in Tel Aviv">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="favicon-16x16.png" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
     <link rel="preload" href="fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/styles.css">
     <script>
       (function () {
@@ -41,7 +49,7 @@
         "jobTitle": "Machine Learning Engineer",
         "worksFor": { "@type": "Organization", "name": "Snap Inc." },
         "url": "https://idanlevy.com/",
-        "image": "https://idanlevy.com/img/idanlevy.jpg",
+        "image": "https://idanlevy.com/img/og.jpg",
         "homeLocation": { "@type": "Place", "name": "Tel Aviv" },
         "alumniOf": { "@type": "CollegeOrUniversity", "name": "Technion — Israel Institute of Technology" },
         "sameAs": [
@@ -57,13 +65,17 @@
     <header class="site-header" id="top">
       <div class="header-inner">
         <a class="wordmark" href="index.html">Idan Levy</a>
-        <nav class="nav" aria-label="Primary">
-          <a href="#about">About</a>
-          <a href="#experience">Experience</a>
-          <a href="#work">Work</a>
-          <a href="#publications">Publications</a>
-          <a href="#contact">Contact</a>
-        </nav>
+        <details class="menu">
+          <summary aria-label="Menu">Menu</summary>
+          <nav aria-label="Primary">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
+            <a href="#work">Work</a>
+            <a href="#publications">Publications</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </details>
         <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
           <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
             <path fill="currentColor" d="M14.6 2.4a8.6 8.6 0 1 0 7 13.5A8.3 8.3 0 0 1 14.6 2.4z"/>
@@ -80,18 +92,14 @@
 
     <main id="content" class="wrap" tabindex="-1">
       <section class="hero" aria-labelledby="intro-heading">
-        <div class="hero-intro">
-          <p class="eyebrow">Machine Learning Engineer</p>
-          <h1 id="intro-heading">Idan Levy</h1>
-        </div>
-        <img
-          class="portrait"
-          src="img/idanlevy.jpg"
-          width="785"
-          height="716"
-          alt="Portrait of Idan Levy"
-          fetchpriority="high">
+        <p class="role-label">Machine learning engineer</p>
+        <h1 id="intro-heading">Idan Levy</h1>
         <p class="role">Generative ML Platform, Snap Inc. · Tel Aviv</p>
+        <picture class="portrait">
+          <source type="image/avif" srcset="img/idanlevy-400.avif 400w, img/idanlevy-800.avif 800w" sizes="(max-width: 699px) 15rem, 22rem">
+          <source type="image/webp" srcset="img/idanlevy-400.webp 400w, img/idanlevy-800.webp 800w" sizes="(max-width: 699px) 15rem, 22rem">
+          <img src="img/idanlevy-800.jpg" srcset="img/idanlevy-400.jpg 400w, img/idanlevy-800.jpg 800w" sizes="(max-width: 699px) 15rem, 22rem" width="800" height="730" alt="Portrait of Idan Levy" fetchpriority="high">
+        </picture>
         <p class="lede">I work on <a href="https://easylens.snapchat.com/" target="_blank" rel="noopener noreferrer">Easy Lens<span class="sr-only"> (opens in a new tab)</span></a> at Snap, and on <a href="https://easylens.snapchat.com/web-lenses" target="_blank" rel="noopener noreferrer">web Lenses<span class="sr-only"> (opens in a new tab)</span></a>, AI game creation in Snapchat.</p>
         <ul class="hero-links">
           <li><a href="https://www.linkedin.com/in/levyidan" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
@@ -101,15 +109,15 @@
       </section>
 
       <section id="about">
-        <h2><span class="section-index">01</span>About</h2>
+        <h2>About</h2>
         <div class="about-grid">
-          <p>I am a machine learning engineer at Snap Inc., on the Generative ML Platform team in Tel Aviv. I work on <a href="https://easylens.snapchat.com/" target="_blank" rel="noopener noreferrer">Easy Lens<span class="sr-only"> (opens in a new tab)</span></a>, where a chat creates a Snapchat Lens, and on <a href="https://easylens.snapchat.com/web-lenses" target="_blank" rel="noopener noreferrer">web Lenses<span class="sr-only"> (opens in a new tab)</span></a>, AI game creation in Snapchat.</p>
+          <p>I am on the Generative ML Platform team at Snap Inc. in Tel Aviv.</p>
           <p>I studied computer science at the Technion. My master’s thesis was on interpretable medical AI: deep learning on 12-lead ECG images, a smartphone app used by medical staff, and clinical trials with hospitals. Alongside that clinical work, I coauthored a paper on wavelet methods for autoregressive image generation.</p>
         </div>
       </section>
 
       <section id="experience">
-        <h2><span class="section-index">02</span>Experience</h2>
+        <h2>Experience</h2>
         <ol class="timeline">
           <li class="current">
             <p class="when"><time datetime="2026-01">Jan 2026</time> – Present</p>
@@ -132,7 +140,7 @@
       </section>
 
       <section id="education">
-        <h2><span class="section-index">03</span>Education</h2>
+        <h2>Education</h2>
         <ol class="timeline">
           <li>
             <p class="when">2022 – 2024</p>
@@ -150,39 +158,42 @@
       </section>
 
       <section id="work">
-        <h2><span class="section-index">04</span>Selected work</h2>
+        <h2>Selected work</h2>
         <ul class="work-list">
-          <li>
-            <div class="work-meta">
+          <li class="work-feature">
+            <a class="work-thumb" href="projects/ecg-classification/index.html">
+              <picture>
+                <source type="image/avif" srcset="img/ecg-explain-480.avif 480w, img/ecg-explain.avif 640w" sizes="(max-width: 699px) 92vw, 16rem">
+                <source type="image/webp" srcset="img/ecg-explain-480.webp 480w, img/ecg-explain.webp 640w" sizes="(max-width: 699px) 92vw, 16rem">
+                <img src="img/ecg-explain.jpg" width="640" height="316" alt="Photographed 12-lead ECG with blue marks on the signal where the model focused" loading="lazy">
+              </picture>
+            </a>
+            <div>
               <h3><a href="projects/ecg-classification/index.html">Interpretable ECG classification</a></h3>
               <p class="where">Technion · MSc</p>
+              <p class="work-summary">A deep-learning model for photographed 12-lead ECG images, with pixel-level explanations a physician can check. The model ran in the Medpic smartphone app, used by medical staff in hospital trials. Published in npj Digital Medicine.</p>
             </div>
-            <p class="work-summary">A deep-learning model for photographed 12-lead ECG images, with pixel-level explanations a physician can check. The model ran in the Medpic smartphone app, used by medical staff in hospital trials. Published in npj Digital Medicine.</p>
           </li>
-          <li>
-            <div class="work-meta">
-              <h3>Smart Judge</h3>
-              <p class="where">RAK Courts</p>
-            </div>
+          <li class="work-quiet">
+            <h3>Smart Judge</h3>
+            <p class="where">RAK Courts</p>
             <p class="work-summary">A Smart Judge system for the Ras Al Khaimah Courts.</p>
           </li>
-          <li>
-            <div class="work-meta">
-              <h3>Shopify storefronts</h3>
-              <p class="where">Independent</p>
-            </div>
+          <li class="work-quiet">
+            <h3>Shopify storefronts</h3>
+            <p class="where">Independent</p>
             <p class="work-summary">Shopify builds for Israeli businesses.</p>
           </li>
         </ul>
       </section>
 
       <section id="publications">
-        <h2><span class="section-index">05</span>Publications</h2>
+        <h2>Publications</h2>
         <ol class="papers">
           <li>
             <h3 class="paper-title">Clinically meaningful interpretability of an AI model for ECG classification</h3>
-            <p class="paper-authors">Vadim Gliner, <span class="me">Idan Levy</span>, Kenta Tsutsui, Moshe Rav Acha, Jorge Schliamser, Assaf Schuster, and Yael Yaniv.</p>
-            <p class="paper-venue">npj Digital Medicine, volume 8, article 109, 2025.</p>
+            <p class="paper-meta">Vadim Gliner, <span class="me">Idan Levy</span>, Kenta Tsutsui, Moshe Rav Acha, Jorge Schliamser, Assaf Schuster, and Yael Yaniv.</p>
+            <p class="paper-meta">npj Digital Medicine, volume 8, article 109, 2025.</p>
             <p class="paper-links">
               <a href="https://doi.org/10.1038/s41746-025-01467-8" target="_blank" rel="noopener noreferrer">DOI<span class="sr-only"> (opens in a new tab)</span></a>
               <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11833077/" target="_blank" rel="noopener noreferrer">PubMed Central<span class="sr-only"> (opens in a new tab)</span></a>
@@ -190,8 +201,8 @@
           </li>
           <li>
             <h3 class="paper-title">Wavelets are all you need for autoregressive image generation</h3>
-            <p class="paper-authors">Wael Mattar, <span class="me">Idan Levy</span>, Nir Sharon, and Shai Dekel.</p>
-            <p class="paper-venue">Pure and Applied Functional Analysis, 10(3), 605–627, 2025.</p>
+            <p class="paper-meta">Wael Mattar, <span class="me">Idan Levy</span>, Nir Sharon, and Shai Dekel.</p>
+            <p class="paper-meta">Pure and Applied Functional Analysis, 10(3), 605–627, 2025.</p>
             <p class="paper-links">
               <a href="https://arxiv.org/abs/2406.19997" target="_blank" rel="noopener noreferrer">arXiv<span class="sr-only"> (opens in a new tab)</span></a>
               <a href="http://yokohamapublishers.jp/online2/oppafa/vol10/p605.html" target="_blank" rel="noopener noreferrer">Journal<span class="sr-only"> (opens in a new tab)</span></a>
@@ -201,7 +212,7 @@
       </section>
 
       <section id="contact">
-        <h2><span class="section-index">06</span>Contact</h2>
+        <h2>Contact</h2>
         <p class="contact-lead">You can reach me on LinkedIn.</p>
         <ul class="contact-links">
           <li><a href="https://www.linkedin.com/in/levyidan" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
@@ -213,8 +224,17 @@
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <p>Idan Levy · Tel Aviv</p>
-        <p><a href="#top">Back to top</a></p>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="index.html">Back home</a>
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+          <a href="#work">Work</a>
+          <a href="#publications">Publications</a>
+          <a href="#contact">Contact</a>
+          <a href="#top">Back to top</a>
+        </nav>
+        <p class="footer-note">Idan Levy · Tel Aviv</p>
       </div>
     </footer>
     <script src="js/theme.js"></script>
