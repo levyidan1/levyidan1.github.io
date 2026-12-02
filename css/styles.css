@@ -56,7 +56,7 @@
   --space-16: 4rem;
   --space-20: 5rem;
   --space-24: 6rem;
-  --gutter: var(--space-6);
+  --gutter: 1rem;
   --page: min(100% - 2 * var(--gutter), 40rem);
   --page-wide: min(100% - 2 * var(--gutter), 58rem);
   --measure: 65ch;
@@ -75,7 +75,7 @@
 @media (min-width: 700px) {
   :root {
     --text-display: 2.5rem;
-    --gutter: var(--space-8);
+    --gutter: 1.5rem;
   }
 }
 
@@ -388,9 +388,25 @@ figcaption,
 .hero-links a { font-weight: 500; }
 
 section {
-  padding-top: 4rem;
+  padding-top: 0;
   scroll-margin-top: var(--space-4);
 }
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.card {
+  background: color-mix(in oklch, var(--ink) 3.5%, var(--bg));
+  border-radius: 15px;
+  padding: 1.25rem;
+}
+
+.card h2 { margin-top: 0; }
+
+.card p { max-width: var(--measure); }
 
 .about-grid p,
 .lede,
@@ -410,17 +426,17 @@ section {
   list-style: none;
   margin: 0;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
 .timeline li,
 .papers li,
-.work-quiet {
-  border: 0;
-  padding: 0 0 var(--space-5);
-}
-
+.work-quiet,
 .work-feature {
-  padding-bottom: var(--space-5);
+  border: 0;
+  padding: 0;
 }
 
 .timeline li {
@@ -622,7 +638,9 @@ html.theme-switching *::after { transition: none !important; }
 
   h2 { margin-bottom: var(--space-4); }
 
-  section { padding-top: 4rem; }
+  .wrap { gap: 1.25rem; }
+
+  .card { padding: 1.75rem; }
 
   .site-footer { margin-top: var(--space-16); }
 
