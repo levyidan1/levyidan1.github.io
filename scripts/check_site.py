@@ -24,6 +24,8 @@ REQUIRED = [
     "fonts/newsreader-roman.woff2",
     "fonts/newsreader-italic.woff2",
     "fonts/OFL.txt",
+    "fonts/geist-sans.woff2",
+    "fonts/OFL-Geist.txt",
     "projects/ecg-classification/index.html",
     "projects/atrial-fibrillation/index.html",
 ]
