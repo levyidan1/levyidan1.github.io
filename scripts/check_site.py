@@ -24,6 +24,8 @@ REQUIRED = [
     "fonts/newsreader-roman.woff2",
     "fonts/newsreader-italic.woff2",
     "fonts/OFL.txt",
+    "fonts/geist-sans.woff2",
+    "fonts/OFL-Geist.txt",
     "projects/ecg-classification/index.html",
     "projects/atrial-fibrillation/index.html",
 ]
@@ -80,6 +82,11 @@ class Page(HTMLParser):
         for key in ("href", "src"):
             if attr.get(key):
                 self.refs.append((key, attr[key] or ""))
+        if attr.get("srcset"):
+            for part in (attr.get("srcset") or "").split(","):
+                url = part.strip().split(" ")[0]
+                if url:
+                    self.refs.append(("srcset", url))
 
 
 def site_files() -> list[Path]:
@@ -206,6 +213,73 @@ def main() -> int:
             errors.append(f"{relative} still has a root-absolute path: {match.group(0)}")
     for match in root_absolute.finditer(css):
         errors.append(f"css/styles.css still has a root-absolute path: {match.group(0)}")
+
+    def png_size(path: Path) -> tuple[int, int]:
+        data = path.read_bytes()
+        if data[1:4] != b"PNG":
+            raise ValueError(f"{path.name} is not a PNG")
+        return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+
+    def jpeg_size(path: Path) -> tuple[int, int]:
+        data = path.read_bytes()
+        if data[:2] != b"\xff\xd8":
+            raise ValueError(f"{path.name} is not a JPEG")
+        index = 2
+        while index + 8 < len(data):
+            if data[index] != 0xFF:
+                break
+            marker = data[index + 1]
+            if marker in (0xC0, 0xC1, 0xC2):
+                height = int.from_bytes(data[index + 5:index + 7], "big")
+                width = int.from_bytes(data[index + 7:index + 9], "big")
+                return width, height
+            if marker in (0xD8, 0xD9):
+                index += 2
+                continue
+            length = int.from_bytes(data[index + 2:index + 4], "big")
+            index += 2 + length
+        raise ValueError(f"{path.name} has no JPEG size")
+
+    expected = {
+        "img/og.jpg": (1200, 630),
+        "img/og@2x.jpg": (2400, 1260),
+        "img/og-ecg.jpg": (1200, 630),
+        "img/og-ecg@2x.jpg": (2400, 1260),
+        "favicon-32x32.png": (32, 32),
+        "favicon-16x16.png": (16, 16),
+        "apple-touch-icon.png": (180, 180),
+    }
+    for relative, size in expected.items():
+        path = ROOT / relative
+        if not path.is_file():
+            errors.append(f"missing {relative}")
+            continue
+        try:
+            actual = jpeg_size(path) if path.suffix.lower() in {".jpg", ".jpeg"} else png_size(path)
+        except ValueError as exc:
+            errors.append(str(exc))
+            continue
+        if actual != size:
+            errors.append(f"{relative} is {actual[0]}x{actual[1]}, expected {size[0]}x{size[1]}")
+
+    svg = (ROOT / "favicon.svg").read_text(encoding="utf-8")
+    if "<text" in svg.lower():
+        errors.append("favicon.svg must draw the mark with paths, not text")
+    if "prefers-color-scheme" not in svg:
+        errors.append("favicon.svg should follow prefers-color-scheme")
+
+    for relative in ("index.html", "404.html", "projects/ecg-classification/index.html"):
+        text = (ROOT / relative).read_text(encoding="utf-8")
+        for needle in ("favicon.svg", "favicon-32x32.png", "favicon-16x16.png", "apple-touch-icon.png"):
+            if needle not in text:
+                errors.append(f"{relative} is missing {needle}")
+    home_text = (ROOT / "index.html").read_text(encoding="utf-8")
+    for needle in ("og:image:alt", "og:site_name", "summary_large_image", "img/og.jpg"):
+        if needle not in home_text:
+            errors.append(f"homepage is missing {needle}")
+    ecg_text = (ROOT / "projects/ecg-classification/index.html").read_text(encoding="utf-8")
+    if "img/og-ecg.jpg" not in ecg_text:
+        errors.append("ECG page is missing its Open Graph image")
 
     if errors:
         print("\n".join(errors))

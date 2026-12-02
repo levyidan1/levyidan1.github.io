@@ -7,6 +7,11 @@
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#f6f4ef">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="favicon-16x16.png" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+    <link rel="preload" href="fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/geist-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/styles.css">
     <script>
       (function () {
@@ -26,11 +31,11 @@
     <header class="site-header" id="top">
       <div class="header-inner">
         <a class="wordmark" href="index.html">Idan Levy</a>
-        <nav class="nav" aria-label="Primary">
+        <nav class="section-nav" aria-label="On this page">
           <a href="index.html#about">About</a>
           <a href="index.html#experience">Experience</a>
           <a href="index.html#work">Work</a>
-          <a href="index.html#publications">Publications</a>
+          <a href="index.html#publications">Papers</a>
           <a href="index.html#contact">Contact</a>
         </nav>
         <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
@@ -53,7 +58,10 @@
     </main>
     <footer class="site-footer">
       <div class="footer-inner">
-        <p>Idan Levy · Tel Aviv</p>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="index.html">Back home</a>
+        </nav>
+        <p class="footer-note">Idan Levy · Tel Aviv</p>
       </div>
     </footer>
     <script src="js/theme.js"></script>

@@ -32,6 +32,9 @@ for path in \
   CNAME \
   .nojekyll \
   favicon.svg \
+  favicon-32x32.png \
+  favicon-16x16.png \
+  apple-touch-icon.png \
   css \
   js \
   img \
