@@ -1,9 +1,61 @@
----
-layout: page
-permalink: /404.html
-title: "Page not found"
-description: "Looks like there has been a mistake. Nothing exists here."
-redirect: true
----
-
-<p>You will be redirected to the main page within 3 seconds. If not redirected, please click <a href="{{ site.baseurl | prepend: site.url }}/">here</a>.</p>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page not found · Idan Levy</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#f6f4ef">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var theme = stored === "light" || stored === "dark"
+            ? stored
+            : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+          document.documentElement.style.colorScheme = theme;
+        } catch (error) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a class="wordmark" href="index.html">Idan Levy</a>
+        <nav class="nav" aria-label="Primary">
+          <a href="index.html#about">About</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#work">Work</a>
+          <a href="index.html#publications">Publications</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="M14.6 2.4a8.6 8.6 0 1 0 7 13.5A8.3 8.3 0 0 1 14.6 2.4z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.4" fill="currentColor"/>
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M12 3v2.1M12 18.9V21M3 12h2.1M18.9 12H21M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="content" class="wrap article" tabindex="-1">
+      <h1>Page not found</h1>
+      <p class="dek">That address is not on this site.</p>
+      <p><a href="index.html">Back to the homepage</a></p>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>Idan Levy · Tel Aviv</p>
+      </div>
+    </footer>
+    <script src="js/theme.js"></script>
+  </body>
+</html>
