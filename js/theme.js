@@ -2,7 +2,7 @@
   var root = document.documentElement;
   var button = document.querySelector("[data-theme-toggle]");
   var meta = document.querySelector('meta[name="theme-color"]');
-  var colors = { light: "#f6f4ef", dark: "#141614" };
+  var colors = { light: "#f7f7f5", dark: "#141614" };
 
   function systemTheme() {
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
