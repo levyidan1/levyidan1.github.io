@@ -12,7 +12,7 @@ From the repository root:
 python3 -m http.server 8765
 ```
 
-Open `http://127.0.0.1:8765/`. Root-relative links (`/css/styles.css`) need the site to be served from `/`, which is how GitHub Pages serves `idanlevy.com`.
+Open `http://127.0.0.1:8765/`. Internal links are relative, so the same files also preview from a sub-path. The one exception is `404.html`, which uses absolute `idanlevy.com` URLs so a missing page at any depth still loads its styles and links home.
 
 ```bash
 python3 scripts/check_site.py
@@ -30,6 +30,6 @@ Pull requests run the check only. They do not update `idanlevy.com`.
 
 The workflow’s deploy job needs permission to push to `gh-pages` with the default `GITHUB_TOKEN` (`contents: write`). That is the same permission the previous deploy script used.
 
-## Font
+## Type
 
-[Newsreader](https://github.com/productiontype/Newsreader) is included under the SIL Open Font License (`fonts/OFL.txt`).
+No webfont is shipped. The design uses the system sans stack, so text renders immediately in the reader's own UI font.

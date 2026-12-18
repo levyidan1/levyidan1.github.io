@@ -50,4 +50,30 @@
   else if (media.addListener) media.addListener(followSystem);
 
   apply(storedTheme() || root.getAttribute("data-theme") || systemTheme(), false);
+
+  /* Mark the section in view in the header nav (same-page links only). */
+  var navLinks = document.querySelectorAll('.nav a[href^="#"]');
+  if ("IntersectionObserver" in window && navLinks.length) {
+    var byId = {};
+    navLinks.forEach(function (link) {
+      byId[link.getAttribute("href").slice(1)] = link;
+    });
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach(function (link) {
+            link.removeAttribute("aria-current");
+          });
+          var link = byId[entry.target.id];
+          if (link) link.setAttribute("aria-current", "location");
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    Object.keys(byId).forEach(function (id) {
+      var section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+  }
 })();

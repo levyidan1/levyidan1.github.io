@@ -21,9 +21,6 @@ REQUIRED = [
     "css/styles.css",
     "js/theme.js",
     "img/idanlevy.jpg",
-    "fonts/newsreader-roman.woff2",
-    "fonts/newsreader-italic.woff2",
-    "fonts/OFL.txt",
     "projects/ecg-classification/index.html",
     "projects/atrial-fibrillation/index.html",
 ]
@@ -119,11 +116,6 @@ def main() -> int:
     cname = (ROOT / "CNAME").read_text(encoding="utf-8")
     if cname.strip() != "idanlevy.com" or not cname.endswith("\n"):
         errors.append("CNAME must be exactly idanlevy.com")
-
-    for font in ("fonts/newsreader-roman.woff2", "fonts/newsreader-italic.woff2"):
-        magic = (ROOT / font).read_bytes()[:4]
-        if magic != b"wOF2":
-            errors.append(f"{font} is not a woff2 file")
 
     pages = [path for path in site_files() if path.suffix in HTML_SUFFIXES]
     parsed: dict[Path, Page] = {}

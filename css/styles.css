@@ -212,9 +212,14 @@ text-decoration: none;
   align-items: center;
 }
 
-.nav a:hover,
+.nav a:hover {
+  color: var(--text);
+  background: var(--surface-subtle);
+}
+
 .nav a[aria-current] {
   color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .theme-toggle {
@@ -311,6 +316,7 @@ text-decoration: none;
   object-position: center 18%;
   border-radius: var(--r-pill);
   justify-self: end;
+  box-shadow: 0 0 0 1px var(--border), var(--shadow);
 }
 
 .role {
@@ -360,7 +366,13 @@ text-decoration: none;
 text-decoration: none;
   font-size: 0.9375rem;
   font-weight: 600;
-  transition: transform 120ms ease;
+  transition: transform 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.hero-links a:hover,
+.contact-links a:hover,
+.paper-links a:hover {
+  background: var(--accent-soft);
 }
 
 .hero-links a:active,
@@ -391,6 +403,7 @@ main > section:not(.hero) {
   margin-top: var(--s4);
   padding: var(--s5) var(--s4);
   background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--r-card);
   box-shadow: var(--shadow);
   scroll-margin-top: calc(var(--header-h) + var(--s2));
@@ -536,6 +549,11 @@ figcaption,
   padding-bottom: 0;
 }
 
+.work-list h3 a::after {
+  content: " \2192";
+  font-weight: 400;
+}
+
 .work-list h3 a {
   color: var(--accent);
   text-decoration: underline;
@@ -567,6 +585,17 @@ figcaption,
 
 .contact-lead {
   font-size: 1.0625rem;
+}
+
+/* Close the page on the accent tint so Contact reads as the next step. */
+main > section#contact {
+  background: var(--accent-soft);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+main > section#contact .contact-links a {
+  background: var(--surface);
 }
 
 /* Footer */
@@ -862,7 +891,13 @@ figcaption {
 
   main > section:not(.hero) {
     box-shadow: none;
+    border: 0;
     padding: 0;
+    break-inside: avoid;
+  }
+
+  a {
+    color: #000;
   }
 }
 
