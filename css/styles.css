@@ -550,7 +550,7 @@ figcaption,
 }
 
 .work-list h3 a::after {
-  content: " \2192";
+  content: "\00a0\2192";
   font-weight: 400;
 }
 
@@ -853,6 +853,11 @@ figcaption {
 
   .hero {
     grid-template-columns: minmax(0, 1fr) 80px;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
   }
 
   .portrait {
