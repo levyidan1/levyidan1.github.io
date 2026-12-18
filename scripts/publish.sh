@@ -35,7 +35,6 @@ for path in \
   css \
   js \
   img \
-  fonts \
   projects \
   teaching
 do

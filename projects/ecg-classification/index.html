@@ -6,14 +6,13 @@
     <title>Interpretable ECG classification · Idan Levy</title>
     <meta name="description" content="Technion research on deep learning for 12-lead ECG images, the Medpic smartphone app, and clinically meaningful interpretability. Published in npj Digital Medicine.">
     <link rel="canonical" href="https://idanlevy.com/projects/ecg-classification/">
-    <meta name="theme-color" content="#f6f4ef">
+    <meta name="theme-color" content="#f7f7f5">
     <meta property="og:title" content="Interpretable ECG classification · Idan Levy">
     <meta property="og:description" content="Deep learning on 12-lead ECG images, a smartphone app used by medical staff, and a 2025 npj Digital Medicine paper.">
     <meta property="og:url" content="https://idanlevy.com/projects/ecg-classification/">
     <meta property="og:image" content="https://idanlevy.com/img/idanlevy.jpg">
     <meta property="og:type" content="article">
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="../../fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../css/styles.css">
     <script>
       (function () {
@@ -26,7 +25,7 @@
           root.setAttribute("data-theme", theme);
           root.style.colorScheme = theme;
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute("content", theme === "dark" ? "#141614" : "#f6f4ef");
+          if (meta) meta.setAttribute("content", theme === "dark" ? "#141614" : "#f7f7f5");
         } catch (error) {}
       })();
     </script>
@@ -72,15 +71,15 @@
         <p>A clinician records a short video of the printed ECG. The video goes to a server, the relevant frames are selected, and a neural network reads them. A result comes back in under ten seconds. Past readings stay on the phone, with an image that marks the parts of the trace the network weighed most heavily.</p>
         <div class="shots">
           <figure>
-            <img src="../../img/ecg-main.jpg" width="640" height="1296" alt="Medpic home screen with buttons for results, recording a video, and personal data">
+            <img src="../../img/ecg-main.jpg" width="640" height="1296" alt="Medpic home screen with buttons for results, recording a video, and personal data" loading="lazy" decoding="async">
             <figcaption>Medpic home screen.</figcaption>
           </figure>
           <figure>
-            <img src="../../img/ecg-results.jpg" width="640" height="1388" alt="Medpic list of past ECG readings, each with condition labels">
+            <img src="../../img/ecg-results.jpg" width="640" height="1388" alt="Medpic list of past ECG readings, each with condition labels" loading="lazy" decoding="async">
             <figcaption>Past readings and the labels the model returned.</figcaption>
           </figure>
           <figure>
-            <img src="../../img/ecg-result.jpg" width="640" height="1300" alt="A single Medpic result showing a photographed ECG and two reported conditions">
+            <img src="../../img/ecg-result.jpg" width="640" height="1300" alt="A single Medpic result showing a photographed ECG and two reported conditions" loading="lazy" decoding="async">
             <figcaption>One reading, with the conditions the model reported.</figcaption>
           </figure>
         </div>

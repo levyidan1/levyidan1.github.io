@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Page not found · Idan Levy</title>
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#f6f4ef">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/styles.css">
+    <meta name="theme-color" content="#f7f7f5">
+    <link rel="icon" href="https://idanlevy.com/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://idanlevy.com/css/styles.css">
     <script>
       (function () {
         try {
@@ -15,8 +15,11 @@
           var theme = stored === "light" || stored === "dark"
             ? stored
             : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-          document.documentElement.setAttribute("data-theme", theme);
-          document.documentElement.style.colorScheme = theme;
+          var root = document.documentElement;
+          root.setAttribute("data-theme", theme);
+          root.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", theme === "dark" ? "#141614" : "#f7f7f5");
         } catch (error) {}
       })();
     </script>
@@ -25,13 +28,13 @@
     <a class="skip" href="#content">Skip to content</a>
     <header class="site-header" id="top">
       <div class="header-inner">
-        <a class="wordmark" href="index.html">Idan Levy</a>
+        <a class="wordmark" href="https://idanlevy.com/index.html">Idan Levy</a>
         <nav class="nav" aria-label="Primary">
-          <a href="index.html#about">About</a>
-          <a href="index.html#experience">Experience</a>
-          <a href="index.html#work">Work</a>
-          <a href="index.html#publications">Publications</a>
-          <a href="index.html#contact">Contact</a>
+          <a href="https://idanlevy.com/index.html#about">About</a>
+          <a href="https://idanlevy.com/index.html#experience">Experience</a>
+          <a href="https://idanlevy.com/index.html#work">Work</a>
+          <a href="https://idanlevy.com/index.html#publications">Publications</a>
+          <a href="https://idanlevy.com/index.html#contact">Contact</a>
         </nav>
         <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
           <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -49,13 +52,13 @@
     <main id="content" class="wrap article" tabindex="-1">
       <h1>Page not found</h1>
       <p class="dek">That address is not on this site.</p>
-      <p><a href="index.html">Back to the homepage</a></p>
+      <p><a href="https://idanlevy.com/index.html">Back to the homepage</a></p>
     </main>
     <footer class="site-footer">
       <div class="footer-inner">
         <p>Idan Levy · Tel Aviv</p>
       </div>
     </footer>
-    <script src="js/theme.js"></script>
+    <script src="https://idanlevy.com/js/theme.js"></script>
   </body>
 </html>
