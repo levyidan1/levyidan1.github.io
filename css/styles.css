@@ -26,7 +26,7 @@
   --r-control: 12px;
   --r-pill: 999px;
 
-  --header-h: 84px;
+  --header-h: 92px;
 }
 
 :root[data-theme="dark"] {
@@ -175,6 +175,7 @@ text-decoration: none;
     "nav nav";
   align-items: center;
   column-gap: var(--s4);
+  padding-top: var(--s2);
 }
 
 .wordmark {
@@ -196,20 +197,38 @@ text-decoration: none;
   justify-content: space-between;
   gap: var(--s1);
   margin: 0;
-  padding: 0;
+  /* Breathing room so the active pill never touches the header edges. */
+  padding-block: var(--s1);
 }
 
 .nav a {
+  position: relative;
   color: var(--text-secondary);
-text-decoration: none;
-  font-size: 0.8125rem;
+  text-decoration: none;
+  font-size: 0.78125rem;
   font-weight: 500;
+  line-height: 1;
   white-space: nowrap;
-  min-height: 44px;
+  /* Short visual pill; the ::after below keeps a 44px tap target. */
+  height: 36px;
   padding-inline: 7px;
-  border-radius: var(--s2);
+  border-radius: var(--r-pill);
   display: inline-flex;
   align-items: center;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+@media (min-width: 385px) {
+  .nav a {
+    font-size: 0.8125rem;
+    padding-inline: 9px;
+  }
 }
 
 .nav a:hover {
@@ -740,12 +759,14 @@ figcaption {
     grid-template-areas: "mark nav toggle";
     min-height: 64px;
     column-gap: var(--s6);
+    padding-top: 0;
   }
 
   .nav {
     justify-content: flex-end;
     margin: 0;
     gap: var(--s2);
+    padding-block: 0;
   }
 
   .nav a {
