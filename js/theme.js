@@ -51,29 +51,54 @@
 
   apply(storedTheme() || root.getAttribute("data-theme") || systemTheme(), false);
 
-  /* Mark the section in view in the header nav (same-page links only). */
+  /* Mark the section in view in the header nav (same-page links only).
+     Pick the section occupying the most of the viewport below the header.
+     An IntersectionObserver band misses the last section: at the page
+     bottom Contact can fill most of the screen without ever crossing a
+     band near the top, so Publications stayed lit. */
   var navLinks = document.querySelectorAll('.nav a[href^="#"]');
-  if ("IntersectionObserver" in window && navLinks.length) {
-    var byId = {};
+  if (navLinks.length) {
+    var sections = [];
     navLinks.forEach(function (link) {
-      byId[link.getAttribute("href").slice(1)] = link;
+      var section = document.getElementById(link.getAttribute("href").slice(1));
+      if (section) sections.push({ link: link, section: section });
     });
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          navLinks.forEach(function (link) {
-            link.removeAttribute("aria-current");
-          });
-          var link = byId[entry.target.id];
-          if (link) link.setAttribute("aria-current", "location");
-        });
-      },
-      { rootMargin: "-40% 0px -55% 0px" }
-    );
-    Object.keys(byId).forEach(function (id) {
-      var section = document.getElementById(id);
-      if (section) observer.observe(section);
-    });
+    var header = document.querySelector(".site-header");
+    var ticking = false;
+    function updateCurrent() {
+      ticking = false;
+      var top = header ? header.offsetHeight : 0;
+      var bottom = window.innerHeight;
+      var best = null;
+      var bestVisible = 0;
+      sections.forEach(function (item) {
+        var rect = item.section.getBoundingClientRect();
+        var visible = Math.min(rect.bottom, bottom) - Math.max(rect.top, top);
+        if (visible > bestVisible) {
+          bestVisible = visible;
+          best = item;
+        }
+      });
+      /* At the very bottom the last section is current even if a taller
+         section above still shows more pixels. */
+      var doc = document.documentElement;
+      if (sections.length &&
+          window.scrollY + window.innerHeight >= doc.scrollHeight - 2) {
+        best = sections[sections.length - 1];
+      }
+      sections.forEach(function (item) {
+        if (item === best) item.link.setAttribute("aria-current", "location");
+        else item.link.removeAttribute("aria-current");
+      });
+    }
+    function requestUpdate() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateCurrent);
+      }
+    }
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    updateCurrent();
   }
 })();

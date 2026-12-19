@@ -26,7 +26,7 @@
   --r-control: 12px;
   --r-pill: 999px;
 
-  --header-h: 104px;
+  --header-h: 84px;
 }
 
 :root[data-theme="dark"] {
@@ -69,6 +69,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + var(--s2));
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
@@ -159,9 +160,8 @@ text-decoration: none;
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  -webkit-backdrop-filter: saturate(1.4) blur(12px);
-  backdrop-filter: saturate(1.4) blur(12px);
+  /* Opaque: a translucent bar lets chips and headings show through messily. */
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 
@@ -184,7 +184,7 @@ text-decoration: none;
   font-weight: 700;
   letter-spacing: -0.02em;
   font-size: 1.0625rem;
-  min-height: 44px;
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   justify-self: start;
@@ -194,19 +194,19 @@ text-decoration: none;
   grid-area: nav;
   display: flex;
   justify-content: space-between;
-  gap: var(--s2);
-  margin: 0 calc(-1 * var(--s2));
+  gap: var(--s1);
+  margin: 0;
   padding: 0;
 }
 
 .nav a {
   color: var(--text-secondary);
 text-decoration: none;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   white-space: nowrap;
   min-height: 44px;
-  padding-inline: var(--s2);
+  padding-inline: 7px;
   border-radius: var(--s2);
   display: inline-flex;
   align-items: center;
@@ -224,8 +224,8 @@ text-decoration: none;
 
 .theme-toggle {
   grid-area: toggle;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   display: inline-grid;
   place-items: center;
   justify-self: end;
@@ -295,6 +295,9 @@ text-decoration: none;
 }
 
 .eyebrow a {
+  display: inline-block;
+  padding-block: var(--s2);
+  margin-block: calc(-1 * var(--s2));
   color: var(--text-secondary);
 text-decoration: none;
 }
@@ -390,7 +393,7 @@ text-decoration: none;
 }
 
 .paper-links a {
-  min-height: 40px;
+  min-height: 44px;
   font-size: 0.875rem;
   padding: 0 var(--s3);
   background: var(--surface-subtle);
@@ -406,7 +409,6 @@ main > section:not(.hero) {
   border: 1px solid var(--border);
   border-radius: var(--r-card);
   box-shadow: var(--shadow);
-  scroll-margin-top: calc(var(--header-h) + var(--s2));
 }
 
 main > section#about {
@@ -555,6 +557,9 @@ figcaption,
 }
 
 .work-list h3 a {
+  display: inline-block;
+  padding-block: var(--s2);
+  margin-block: calc(-1 * var(--s2));
   color: var(--accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -607,7 +612,7 @@ main > section#contact .contact-links a {
 .footer-inner {
   width: min(100% - var(--s6), 64rem);
   margin-inline: auto;
-  padding: 0 0 var(--s6);
+  padding: 0 0 calc(var(--s6) + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-wrap: wrap;
   gap: var(--s2) var(--s5);
@@ -697,6 +702,7 @@ figcaption {
 
 .shots figure {
   max-width: 280px;
+  margin-inline: auto;
 }
 
 .shots img,
@@ -711,7 +717,12 @@ figcaption {
 @media (min-width: 560px) {
   .nav {
     justify-content: flex-start;
-    gap: var(--s4);
+    gap: var(--s3);
+  }
+
+  .nav a {
+    font-size: 0.875rem;
+    padding-inline: var(--s2);
   }
 }
 
@@ -740,6 +751,11 @@ figcaption {
   .nav a {
     font-size: 0.9375rem;
     padding-inline: var(--s3);
+  }
+
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
   }
 
   .hero {
@@ -847,7 +863,6 @@ figcaption {
   }
 
   .nav a {
-    font-size: 0.8125rem;
     padding-inline: var(--s1);
   }
 
