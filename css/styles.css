@@ -195,7 +195,8 @@ text-decoration: none;
   grid-area: nav;
   display: flex;
   justify-content: space-between;
-  gap: var(--s1);
+  /* Minimum gap only; space-between distributes the rest evenly. */
+  gap: 2px;
   margin: 0;
   /* Breathing room so the active pill never touches the header edges. */
   padding-block: var(--s1);
